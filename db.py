@@ -36,6 +36,13 @@ def save_note(text, result):
         )
         note_id = cur.lastrowid
         for item in result.action_items:
+            dup = conn.execute(
+                "SELECT 1 FROM tasks WHERE lower(task) = lower(?)"
+                " AND COALESCE(due_date, '') = COALESCE(?, '')",
+                (item.task, item.due_date),
+            ).fetchone()
+            if dup:
+                continue
             conn.execute(
                 "INSERT INTO tasks (note_id, task, owner, due_date, priority)"
                 " VALUES (?, ?, ?, ?, ?)",

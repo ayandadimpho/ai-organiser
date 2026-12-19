@@ -3,6 +3,7 @@ from datetime import date, timedelta
 import streamlit as st
 
 from parser import parse_notes
+from planner import plan_day
 from db import init_db, save_note, get_tasks, set_status
 
 st.set_page_config(page_title="AI Organiser", page_icon="📝")
@@ -17,7 +18,7 @@ def toggle(task_id, key):
     set_status(task_id, new_status)
 
 
-tab_add, tab_tasks = st.tabs(["Add notes", "My tasks"])
+tab_add, tab_tasks, tab_plan = st.tabs(["Add notes", "My tasks", "Plan my day"])
 
 with tab_add:
     notes = st.text_area("Paste your notes", height=250)
@@ -82,3 +83,26 @@ with tab_tasks:
                 set_status(t["id"], "todo")
                 st.rerun()
         st.divider()
+
+with tab_plan:
+    st.write("Let the AI pick what to focus on today.")
+    if st.button("Plan my day", type="primary"):
+        open_tasks = [t for t in get_tasks() if t["status"] == "todo"]
+        if not open_tasks:
+            st.info("No open tasks. Add some notes first.")
+        else:
+            with st.spinner("Planning..."):
+                try:
+                    plan = plan_day(open_tasks)
+                except Exception as e:
+                    st.error(f"Something went wrong: {e}")
+                else:
+                    st.subheader(plan.headline)
+                    by_id = {t["id"]: t for t in open_tasks}
+                    n = 0
+                    for item in plan.plan:
+                        t = by_id.get(item.task_id)
+                        if not t:
+                            continue
+                        n += 1
+                        st.write(f"**{n}. {t['task']}**  \n{item.reason}")
