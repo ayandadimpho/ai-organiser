@@ -1,3 +1,4 @@
+import sys
 import os
 from datetime import date
 from typing import Optional, Literal
@@ -60,6 +61,6 @@ def parse_notes(notes: str) -> NoteResult:
 
 
 if __name__ == "__main__":
-    with open("samples/meeting1.txt") as f:
+    with open(sys.argv[1]) as f:
         result = parse_notes(f.read())
     print(result.model_dump_json(indent=2))

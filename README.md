@@ -4,3 +4,5 @@
 - AI mistake: the AI suggested model gemini-2.5-flash, which Google had retired for new users. I read the 404 error and switched to gemini-3.5-flash-lite.
 - Decision: owner and due date are left empty when the notes don't give them, so the AI never guesses.
 - Decision: today's date is sent in the prompt so "next Friday" turns into a real date.
+- Test result (voice note): vague item "groceries" was kept out of the action list and only mentioned in the summary, so the AI did not invent details.
+- Improvement idea: add a "needs clarification" flag so vague items like this show up in the app instead of being dropped.

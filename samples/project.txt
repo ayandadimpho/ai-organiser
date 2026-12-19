@@ -1,0 +1,1 @@
+Standup. Sipho and Naledi will finish the landing page by Wednesday. Naledi to also review Sipho's pull request. Blocked on API keys, someone needs to ask the client. Urgent: payment bug in production must be fixed today.
