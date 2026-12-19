@@ -7,3 +7,4 @@
 - Test result (voice note): vague item "groceries" was kept out of the action list and only mentioned in the summary, so the AI did not invent details.
 - Improvement idea: add a "needs clarification" flag so vague items like this show up in the app instead of being dropped.
 - Test result (shared task): "Sipho and Naledi" was kept as one task with a combined owner. Improvement idea: split shared tasks into one task per person.
+- AI mistake #2: the AI-built task list used checkboxes, which did not respond reliably on my phone. I replaced them with "Mark done" / "Reopen" buttons and it worked.
